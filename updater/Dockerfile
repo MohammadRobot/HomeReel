@@ -1,4 +1,4 @@
-ARG UPDATER_BASE_IMAGE=docker:29.9.3-cli
+ARG UPDATER_BASE_IMAGE=docker:29.10.0-cli
 FROM ${UPDATER_BASE_IMAGE}
 
 RUN apk add --no-cache python3

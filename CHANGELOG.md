@@ -2,6 +2,14 @@
 
 ## Unreleased
 
+### Maintenance 2026-11-22
+
+- Upgrade Radarr to 7.0.3.10918-ls328 and document database rollback precautions.
+- Update Sonarr's container to 4.0.20.3014-ls6, Jackett to v0.25.24-ls44,
+  Watchtower to 1.24.1, and the updater Docker CLI base to 29.10.0-cli.
+- Retain current stable Jellyfin 12.4, qBittorrent 5.3.0-2, and nginx
+  1.30.6-alpine pins. No new environment variables or media path changes.
+
 ### Maintenance 2026-11-13
 
 - Update Jellyfin to 12.4, qBittorrent to 5.3.0-2, Jackett to v0.24.3055-ls35,
