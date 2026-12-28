@@ -897,12 +897,12 @@ Published WebUI ports bind to `LAN_BIND_IP`. Do not set `LAN_BIND_IP` to a publi
 
 Containers communicate over the `media-server` Docker bridge network. Use `qbittorrent:8080` when configuring Sonarr or Radarr to talk to qBittorrent internally. Use `jackett:9117` when configuring Radarr or Sonarr to talk to Jackett internally.
 
-## Application versions (2026-11-22)
+## Application versions (2026-12-28)
 
-The current configuration pins Jellyfin `12.4`, qBittorrent `5.3.0-2`,
-Sonarr `4.0.20.3014-ls6`, Radarr `7.0.3.10918-ls328`, Jackett
-`v0.25.24-ls44`, Watchtower `1.24.1`, nginx `1.30.6-alpine`, and the
-updater's Docker CLI base `29.10.0-cli`. Sonarr retains the same upstream
+The current configuration pins Jellyfin `12.4`, qBittorrent `5.3.2-1`,
+Sonarr `4.0.20.3014-ls11`, Radarr `7.1.2.11103-ls333`, Jackett
+`v0.25.307-ls80`, Watchtower `1.26.0`, nginx `1.30.6-alpine`, and the
+updater's Docker CLI base `29.10.2-cli`. Sonarr retains the same upstream
 application version with an updated container build.
 Radarr 7 is a major upgrade: stop the service and back up its entire config
 directory before upgrading. Rollback requires the old image and pre-upgrade

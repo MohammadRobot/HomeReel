@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+### Maintenance 2026-12-28
+
+- Update qBittorrent to 5.3.2-1, Radarr to 7.1.2.11103-ls333, Sonarr to
+  4.0.20.3014-ls11, Jackett to v0.25.307-ls80, Watchtower to 1.26.0,
+  and the updater's Docker CLI base to 29.10.2-cli.
+
 ### Maintenance 2026-11-22
 
 - Upgrade Radarr to 7.0.3.10918-ls328 and document database rollback precautions.
