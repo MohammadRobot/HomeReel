@@ -1,0 +1,8 @@
+[Unit]
+Description=Clean up completed HomeReel movie torrents after verified import
+ConditionPathIsMountPoint=/mnt/data
+
+[Service]
+Type=oneshot
+WorkingDirectory=%h/projects/media-server
+ExecStart=/usr/bin/python3 scripts/cleanup-imported.py --apply

@@ -897,6 +897,31 @@ Published WebUI ports bind to `LAN_BIND_IP`. Do not set `LAN_BIND_IP` to a publi
 
 Containers communicate over the `media-server` Docker bridge network. Use `qbittorrent:8080` when configuring Sonarr or Radarr to talk to qBittorrent internally. Use `jackett:9117` when configuring Radarr or Sonarr to talk to Jackett internally.
 
+## Completed movie cleanup
+
+Preview with `python3 scripts/cleanup-imported.py`. Add `--apply` to remove
+verified completed movie torrents and their download files, including bundled
+samples and small sidecars. Only Radarr jobs in /downloads and tagged audio
+checks in their staging directories qualify. Each main video must share its
+device and inode with a file Radarr lists under /media/movies. Independent
+copies, incomplete jobs and unrecognized bundles are left for review.
+
+For a checkout at ~/projects/media-server, install both scripts/homereel-cleanup.*
+units in ~/.config/systemd/user/ and run `systemctl --user daemon-reload` then
+`systemctl --user enable --now homereel-cleanup.timer`. The timer runs every
+five minutes while the user manager is running. Disable with
+`systemctl --user disable --now homereel-cleanup.timer`.
+
+## Staged audio verification
+
+From the project directory run `python3 -u scripts/verify-movie-audio.py MOVIE_ID`
+with one or more Radarr IDs. This opt-in job uses the local Radarr client
+credentials, qBittorrent and Jellyfin FFprobe. QBT_URL and RADARR_URL override
+the local LAN endpoints. It stages only audio-label-only rejects in
+`incomplete/audio-check`, probes MKV streams and hardlinks verified complete
+films into empty movie folders. Failed candidates remain stopped for review.
+It reserves 180 GiB plus known queue sizes. Run again to check pending jobs.
+
 ## Application versions (2026-12-28)
 
 The current configuration pins Jellyfin `12.4`, qBittorrent `5.3.2-1`,
