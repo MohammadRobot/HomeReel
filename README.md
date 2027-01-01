@@ -899,6 +899,9 @@ Containers communicate over the `media-server` Docker bridge network. Use `qbitt
 
 ## Completed movie cleanup
 
+Run the offline safety checks with `python3 -B -m unittest discover -s tests`.
+They use temporary files and do not connect to live download clients.
+
 Preview with `python3 scripts/cleanup-imported.py`. Add `--apply` to remove
 verified completed movie torrents and their download files, including bundled
 samples and small sidecars. Only Radarr jobs in /downloads and tagged audio
@@ -922,11 +925,11 @@ the local LAN endpoints. It stages only audio-label-only rejects in
 films into empty movie folders. Failed candidates remain stopped for review.
 It reserves 180 GiB plus known queue sizes. Run again to check pending jobs.
 
-## Application versions (2026-12-28)
+## Application versions (2027-01-01)
 
 The current configuration pins Jellyfin `12.4`, qBittorrent `5.3.2-1`,
 Sonarr `4.0.20.3014-ls11`, Radarr `7.1.2.11103-ls333`, Jackett
-`v0.25.307-ls80`, Watchtower `1.26.0`, nginx `1.30.6-alpine`, and the
+`v0.25.407-ls84`, Watchtower `1.27.0`, nginx `1.30.6-alpine`, and the
 updater's Docker CLI base `29.10.2-cli`. Sonarr retains the same upstream
 application version with an updated container build.
 Radarr 7 is a major upgrade: stop the service and back up its entire config

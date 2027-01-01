@@ -73,20 +73,22 @@ def inspect(q,h,mid):
     f=main[0]
     folder=STAGE/str(mid)/h
     path=folder/f['name']
-    if not path.resolve().is_relative_to(folder.resolve()) or path.is_symlink():return False
+    if not path.is_relative_to(folder) or path.resolve()!=path:return False
     if not path.is_file():return None
     start,end=f['piece_range']
     pieces=q('torrents/pieceStates?hash='+h)
     count=1+(12*1024**2)//q('torrents/properties?hash='+h)['piece_size']
-    if not all(i==2 for i in pieces[start:min(end+1,start+count+1)]):return None
+    stop=min(end+1,start+count+1)
+    if start<0 or stop<=start or len(pieces)<stop or not all(i==2 for i in pieces[start:stop]):return None
     codec=probe(path)
     if not codec:return False
     if t['progress']<1 or f['progress']<1:return 'verified'
     movie=api('movie/'+str(mid))
     dest=Path(movie['path'])
-    if movie['hasFile'] or dest.parent!=Path('/media/movies'):return 'done'
+    if movie['hasFile']:return 'done'
+    if dest.parent!=Path('/media/movies') or dest.name=='..':return 'review'
     directory=MEDIA/'movies'/dest.name
-    if directory.is_symlink() or (directory.exists() and any(directory.iterdir())):return 'review'
+    if directory.resolve()!=directory or (directory.exists() and any(directory.iterdir())):return 'review'
     directory.mkdir(exist_ok=True)
     label='DDP5.1' if codec=='eac3' else 'DD5.1'
     os.link(path,directory/(dest.name+' 2160p '+label+'.mkv'))
@@ -99,6 +101,7 @@ def main(ids):
     fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
     if not os.path.ismount('/mnt/data'):raise RuntimeError('Media volume unavailable')
     q=login()
+    if STAGE.resolve()!=STAGE:raise RuntimeError('Unexpected staging path')
     STAGE.mkdir(mode=0o700,exist_ok=True)
     pending={}
     for t in q('torrents/info?tag='+TAG):
@@ -128,7 +131,8 @@ def main(ids):
             if shutil.disk_usage(STAGE).free-reserve-r['size']<180*G:continue
             target='/incomplete/audio-check/'+str(mid)+'/'+h
             if existing and existing[0]['save_path'].rstrip('/')!=target:continue
-            if not existing and (STAGE/str(mid)/h).exists():continue
+            stage_dir=STAGE/str(mid)/h
+            if stage_dir.resolve()!=stage_dir or (not existing and stage_dir.exists()):continue
             magnet='magnet:?xt=urn:btih:'+h
             if existing:
                 q('torrents/start',hashes=h)

@@ -199,7 +199,7 @@ services:
       com.centurylinklabs.watchtower.enable: "true"
 
   jackett:
-    image: ${JACKETT_IMAGE:-lscr.io/linuxserver/jackett:v0.25.307-ls80}
+    image: ${JACKETT_IMAGE:-lscr.io/linuxserver/jackett:v0.25.407-ls84}
     container_name: jackett
     restart: unless-stopped
     security_opt:
@@ -229,7 +229,7 @@ services:
       com.centurylinklabs.watchtower.enable: "true"
 
   watchtower:
-    image: ${WATCHTOWER_IMAGE:-nickfedor/watchtower:1.26.0}
+    image: ${WATCHTOWER_IMAGE:-nickfedor/watchtower:1.27.0}
     container_name: watchtower
     restart: unless-stopped
     security_opt:

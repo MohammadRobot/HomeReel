@@ -36,13 +36,16 @@ def imported(q, t, library):
             return False
         if path.suffix.lower() in ('.jpg','.jpeg','.png','.txt','.nfo','.srt','.sub','.ass') and f['size'] < 32*1024**2:
             continue
-        if re.search(r'(^|[ ._-])sample([ ._-]|$)', path.stem, re.I) and f['size'] < 512*1024**2:
+        if (path.suffix.lower() in ('.mkv','.mp4','.avi','.m4v','.ts')
+                and re.search(r'(^|[ ._-])sample([ ._-]|$)', path.stem, re.I)
+                and f['size'] < 512*1024**2):
             continue
         if path.suffix.lower() not in ('.mkv','.mp4','.avi','.m4v','.ts'):
             return False
         st = path.stat()
         dest = library.get((st.st_dev, st.st_ino))
-        if not dest or st.st_nlink < 2 or not path.samefile(dest) or dest.resolve() != dest:
+        if (not dest or not dest.is_relative_to(MEDIA / 'movies') or dest == path
+                or st.st_nlink < 2 or not path.samefile(dest) or dest.resolve() != dest):
             return False
         found = True
     return found
@@ -61,7 +64,7 @@ def main():
         if not movie['hasFile']:
             continue
         base = Path(movie['path'])
-        if base.parent != Path('/media/movies'):
+        if base.parent != Path('/media/movies') or base.name == '..':
             continue
         file = movie['movieFile']
         dest = MEDIA / 'movies' / base.name / file['relativePath']

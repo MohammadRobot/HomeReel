@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+### Maintenance 2027-01-01
+
+- Update Jackett to v0.25.407-ls84 and Watchtower to 1.27.0.
+- Reject redirected staging paths and wait for verified download pieces.
+- Restrict sample exceptions to videos and test cleanup with temporary files.
+- Include audio verification, cleanup scripts, timer units and tests in releases.
+
 ### Maintenance 2026-12-28
 
 - Update qBittorrent to 5.3.2-1, Radarr to 7.1.2.11103-ls333, Sonarr to

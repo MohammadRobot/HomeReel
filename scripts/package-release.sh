@@ -26,6 +26,9 @@ files=(
   LICENSE THIRD_PARTY.md CHANGELOG.md docker-compose.yml docker-compose.gpu.yml
   docs/USER_MANUAL.md docs/RELEASING.md
   scripts/start-media-server.sh scripts/package-release.sh scripts/media-server.service
+  scripts/cleanup-imported.py scripts/verify-movie-audio.py
+  scripts/homereel-cleanup.service scripts/homereel-cleanup.timer
+  tests/test_media.py
   landing/index.html landing/nginx.conf landing/assets/homereel-logo.png
   landing/assets/LOGO.md updater/Dockerfile updater/update_server.py
   .github/workflows/validate.yml
